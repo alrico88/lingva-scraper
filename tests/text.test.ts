@@ -1,4 +1,5 @@
-import { getTranslationText, LangCode } from "../src";
+import { it, expect } from "vitest";
+import { getTranslationText, type LangCode } from "../src";
 // @ts-ignore
 import { expectFromEntries, expectFromWrong, sampleText } from "./testUtils";
 
@@ -11,20 +12,17 @@ const entries: Entry[] = [
     ["auto", "es", "win"],
     ["en", "es", "poato"],
     ["zh", "en", "早安"],
-    ["ca", "es", sampleText.large]
+    ["ca", "es", sampleText.large],
 ];
 
-it("returns translated text correctly", () => (
-    expectFromEntries(entries, getTranslationText, trans => {
+it("returns translated text correctly", () =>
+    expectFromEntries(entries, getTranslationText, (trans) => {
         expect(trans).not.toBeNull();
-    })
-));
+    }));
 
-it("returns null on wrong params", () => (
-    expectFromWrong(getTranslationText)
-));
+it("returns null on wrong params", () => expectFromWrong(getTranslationText));
 
-it("returns null on huge text", () => (
-    getTranslationText("ca", "es", sampleText.huge)
-        .then(trans => expect(trans).toBeNull())
-));
+it("returns null on huge text", () =>
+    getTranslationText("ca", "es", sampleText.huge).then((trans) =>
+        expect(trans).toBeNull(),
+    ));

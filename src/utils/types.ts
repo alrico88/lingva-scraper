@@ -1,4 +1,4 @@
-import { LangCodeGoogle } from "./language";
+import type { LangCodeGoogle } from "./language";
 
 export type Boilerplate = [
     [
@@ -8,46 +8,42 @@ export type Boilerplate = [
         null,
         null,
         null,
-        "generic"
+        "generic",
     ],
-    [
-        "di",
-        number
-    ],
-    [
-        "af.httprm",
-        number,
-        string,
-        number
-    ]
+    ["di", number],
+    ["af.httprm", number, string, number],
 ];
 
 export type Data = [
     DataSource,
     DataTarget,
     LangCodeGoogle<"source">, // source/detected
-    DataExtra | undefined
+    DataExtra | undefined,
 ];
 
 type DataSource = [
     string | null, // pronunciation
-    [
-        [
-            [
-                null,
-                string
-            ],
-            string, // text
-            1,
-            [
-                1
-            ],
-            string // typo
-        ] | null,
-        [
-            LangCodeGoogle<"source"> // lang
-        ] | null
-    ] | null,
+    (
+        | [
+              (
+                  | [
+                        [null, string],
+                        string, // text
+                        1,
+                        [1],
+                        string, // typo
+                    ]
+                  | null
+              ),
+              (
+                  | [
+                        LangCodeGoogle<"source">, // lang
+                    ]
+                  | null
+              ),
+          ]
+        | null
+    ),
     LangCodeGoogle<"source"> | null, // detected
     [
         [
@@ -57,28 +53,27 @@ type DataSource = [
                     [
                         [
                             null,
-                            number // textlen
-                        ]
+                            number, // textlen
+                        ],
                     ],
-                    [
-                        true
-                    ]
-                ]
-            ]
+                    [true],
+                ],
+            ],
         ],
-        number // textlen
+        number, // textlen
     ],
     [
         [
             string, // text
             null,
             null,
-            string // textlen
-        ]
-    ]
+            string, // textlen
+        ],
+    ],
 ];
 
-type DataTarget = [ // target
+type DataTarget = [
+    // target
     [
         [
             null,
@@ -91,12 +86,13 @@ type DataTarget = [ // target
                 null,
                 null,
                 null,
-                [ // more
+                [
+                    // more
                     string,
-                    number[]
-                ][]
-            ][]
-        ]
+                    number[],
+                ][],
+            ][],
+        ],
     ],
     LangCodeGoogle<"target">, // lang
     1,
@@ -105,70 +101,96 @@ type DataTarget = [ // target
         string, // query
         LangCodeGoogle<"source">, // source
         LangCodeGoogle<"target">, // target
-        true
-    ]
+        true,
+    ],
 ];
 
 type DataExtra = [
     string, // query
-    [ // definitions
-        [
-            string, // type
-            [
-                string, // definition
-                string, // example
-                true | null,
-                null,
-                [
-                    [
-                        string // field
-                    ]
-                ] | null,
-                [ // synonyms
-                    [
-                        string // synonym
-                    ][],
-                    [
-                        [
-                            string // type
-                        ]
-                    ] | undefined
-                ][] | undefined
-            ][]
-        ][],
-        number,
-        true | undefined
-    ] | null,
-    [ // examples
-        [
-            null,
-            string // example
-        ][],
-        number,
-        number
-    ] | null,
-    [ // similar
-        string[], // words
-        null,
-        number
-    ] | null,
+    (
+        | [
+              // definitions
+              [
+                  string, // type
+                  [
+                      string, // definition
+                      string, // example
+                      true | null,
+                      null,
+                      (
+                          | [
+                                [
+                                    string, // field
+                                ],
+                            ]
+                          | null
+                      ),
+                      (
+                          | [
+                                // synonyms
+                                [
+                                    string, // synonym
+                                ][],
+                                (
+                                    | [
+                                          [
+                                              string, // type
+                                          ],
+                                      ]
+                                    | undefined
+                                ),
+                            ][]
+                          | undefined
+                      ),
+                  ][],
+              ][],
+              number,
+              true | undefined,
+          ]
+        | null
+    ),
+    (
+        | [
+              // examples
+              [
+                  null,
+                  string, // example
+              ][],
+              number,
+              number,
+          ]
+        | null
+    ),
+    (
+        | [
+              // similar
+              string[], // words
+              null,
+              number,
+          ]
+        | null
+    ),
     null,
-    [ // translations
-        [
-            string, // type
-            [
-                string, // word,
-                string | null, // article
-                string[], // meanings
-                number, // frequency
-                true
-            ][],
-            LangCodeGoogle<"target">, // target
-            LangCodeGoogle<"source"> // source/detected
-        ][]
-    ] | null,
+    (
+        | [
+              // translations
+              [
+                  string, // type
+                  [
+                      string, // word,
+                      string | null, // article
+                      string[], // meanings
+                      number, // frequency
+                      true,
+                  ][],
+                  LangCodeGoogle<"target">, // target
+                  LangCodeGoogle<"source">, // source/detected
+              ][],
+          ]
+        | null
+    ),
     null,
     null,
     LangCodeGoogle<"source">, // source/detected
-    number
+    number,
 ];

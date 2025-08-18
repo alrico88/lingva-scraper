@@ -1,6 +1,12 @@
-import { getTranslationInfo, LangCode } from "../src";
+import { it, expect } from "vitest";
+import { getTranslationInfo, type LangCode } from "../src";
 // @ts-ignore
-import { expectFromEntries, expectFromWrong, expectTruthyValues, sampleText } from "./testUtils";
+import {
+    expectFromEntries,
+    expectFromWrong,
+    expectTruthyValues,
+    sampleText,
+} from "./testUtils";
 
 type Entry = [LangCode<"source">, LangCode<"target">, string];
 
@@ -11,21 +17,18 @@ const entries: Entry[] = [
     ["auto", "es", "win"],
     ["en", "es", "poato"],
     ["zh", "en", "早安"],
-    ["ca", "es", sampleText.large]
+    ["ca", "es", sampleText.large],
 ];
 
-it("returns translation info correctly", () => (
-    expectFromEntries(entries, getTranslationInfo, info => {
+it("returns translation info correctly", () =>
+    expectFromEntries(entries, getTranslationInfo, (info) => {
         expect(info).not.toBeNull();
         info && expectTruthyValues(info);
-    })
-));
+    }));
 
-it("returns null on wrong params", () => (
-    expectFromWrong(getTranslationInfo)
-));
+it("returns null on wrong params", () => expectFromWrong(getTranslationInfo));
 
-it("returns null on huge text", () => (
-    getTranslationInfo("ca", "es", sampleText.huge)
-        .then(info => expect(info).toBeNull())
-));
+it("returns null on huge text", () =>
+    getTranslationInfo("ca", "es", sampleText.huge).then((info) =>
+        expect(info).toBeNull(),
+    ));

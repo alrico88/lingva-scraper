@@ -1,6 +1,7 @@
-import cheerio from "cheerio";
+import {load} from "cheerio";
 import { mapGoogleCode, LangCode } from "./utils/language";
-import request, { Endpoint } from "./utils/request";
+import { $fetch } from "ofetch";
+import UserAgent from "user-agents";
 
 /**
  * Retrieves the translation given a pair of languages and a query
@@ -12,25 +13,28 @@ import request, { Endpoint } from "./utils/request";
 export const getTranslationText = async (
     source: LangCode<"source">,
     target: LangCode<"target">,
-    query: string
+    query: string,
 ): Promise<string | null> => {
     const parsedSource = mapGoogleCode(source);
     const parsedTarget = mapGoogleCode(target);
 
     const encodedQuery = encodeURIComponent(query);
 
-    if (encodedQuery.length > 7500)
-        return null;
+    if (encodedQuery.length > 7500) return null;
 
-    return request(Endpoint.TEXT)
-        .with({ source: parsedSource, target: parsedTarget, query: encodedQuery })
-        .doing(({ data }) => {
-            if (!data)
-                return;
+    const html = await $fetch(
+        `https://translate.google.com/m?sl=${parsedSource}&tl=${parsedTarget}&q=${encodedQuery}`,
+        {
+            headers: {
+                "User-Agent": new UserAgent().toString(),
+            },
+            responseType: 'text'
+        },
+    );
 
-            const translation = cheerio.load(data)(".result-container").text()?.trim();
-            return translation && !translation.includes("#af-error-page")
-                ? translation
-                : null;
-        });
+    const translation = load(html)(".result-container").text()?.trim();
+
+    return translation && !translation.includes("#af-error-page")
+        ? translation
+        : null;
 };

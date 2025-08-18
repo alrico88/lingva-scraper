@@ -2,23 +2,44 @@
   "name": "lingva-scraper",
   "version": "1.1.0",
   "description": "Google Translate scraper for Lingva Translate",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "scripts": {
-    "build": "tsc",
-    "test": "jest"
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
   },
-  "author": "thedaviddelta",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rslib build",
+    "check": "biome check --write",
+    "dev": "rslib build --watch",
+    "format": "biome format --write",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "prepublish": "pnpm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "alrico88",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thedaviddelta/lingva-scraper.git"
+    "url": "git+https://github.com/alrico88/lingva-scraper.git"
   },
   "license": "GPL-3.0",
   "bugs": {
-    "url": "https://github.com/thedaviddelta/lingva-scraper/issues"
+    "url": "https://github.com/alrico88/lingva-scraper/issues"
   },
-  "homepage": "https://github.com/thedaviddelta/lingva-scraper#readme",
+  "homepage": "https://github.com/alrico88/lingva-scraper#readme",
   "private": false,
+  "sideEffects": false,
   "keywords": [
     "lingva",
     "google",
@@ -29,20 +50,17 @@
     "scraper",
     "extractor"
   ],
-  "files": [
-    "dist/**/*",
-    "img/logo.svg"
-  ],
   "dependencies": {
-    "axios": "^0.27.2",
-    "cheerio": "^1.0.0-rc.11",
-    "user-agents": "^1.0.1033"
+    "cheerio": "^1.1.2",
+    "ofetch": "^1.4.1",
+    "user-agents": "^1.1.635"
   },
   "devDependencies": {
-    "@types/jest": "^27.5.1",
-    "@types/user-agents": "^1.0.2",
-    "jest": "^28.1.0",
-    "ts-jest": "^28.0.3",
-    "typescript": "^4.7.2"
+    "@biomejs/biome": "2.2.0",
+    "@rslib/core": "^0.12.1",
+    "@types/user-agents": "^1.0.4",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
   }
 }
