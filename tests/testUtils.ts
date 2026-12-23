@@ -1,33 +1,22 @@
-import { EOL } from "node:os";
-import { expect } from "vitest";
-import tirant from "./tirant.json";
+import { EOL } from 'node:os';
+import { expect } from 'vitest';
+import tirant from './tirant.json';
 
-export const expectFromEntries = <E extends any[], R>(
-    entries: E[],
-    runCb: (...params: E) => Promise<R>,
-    expectCb: (result: R) => any,
+export const expectFromEntries = <E extends unknown[], R>(
+  entries: E[],
+  runCb: (...params: E) => Promise<R>,
+  expectCb: (result: R) => void
 ): Promise<void> =>
-    Promise.all(entries.map((entry) => runCb(...entry))).then((results) =>
-        results.forEach(expectCb),
-    );
-
-export const expectFromWrong = async <E extends any[]>(
-    callback: (...params: E) => Promise<any>,
-): Promise<void> =>
-    callback(...(Array(10).fill("") as E)).then((result) =>
-        expect(result).toBeNull(),
-    );
+  Promise.all(entries.map((entry) => runCb(...entry))).then((results) => results.forEach(expectCb));
 
 export const expectTruthyValues = (obj: object): void => {
-    const list = Array.isArray(obj) ? obj : Object.values(obj);
-    list.forEach((value) =>
-        typeof value === "object"
-            ? expectTruthyValues(value)
-            : expect(value).toBeTruthy(),
-    );
+  const list = Array.isArray(obj) ? obj : Object.values(obj);
+  list.forEach((value) =>
+    typeof value === 'object' ? expectTruthyValues(value) : expect(value).toBeTruthy()
+  );
 };
 
 export const sampleText = {
-    large: tirant.prologue,
-    huge: tirant.chapters.join(EOL),
+  large: tirant.prologue,
+  huge: tirant.chapters.join(EOL),
 };

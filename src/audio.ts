@@ -1,6 +1,6 @@
-import { $fetch, type FetchError } from "ofetch";
-import UserAgent from "user-agents";
-import { mapGoogleCode, type LangCode } from "./utils/language";
+import { $fetch, type FetchError } from 'ofetch';
+import UserAgent from 'user-agents';
+import { mapGoogleCode, type LangCode } from './utils/language';
 
 /**
  * Retrieves an audio buffer of the given text in the given language
@@ -10,39 +10,36 @@ import { mapGoogleCode, type LangCode } from "./utils/language";
  * @returns An array of numbers that represents a {@link Uint8Array} of the audio buffer
  */
 export const getAudio = async (
-    lang: LangCode<"target">,
-    text: string,
-    isSlow: boolean = false,
+  lang: LangCode<'target'>,
+  text: string,
+  isSlow: boolean = false
 ): Promise<number[] | null> => {
-    try {
-        const parsedLang = mapGoogleCode(lang);
+  try {
+    const parsedLang = mapGoogleCode(lang);
 
-        const lastSpace = text.lastIndexOf(" ", 200);
-        const slicedText = text.slice(
-            0,
-            text.length > 200 && lastSpace !== -1 ? lastSpace : 200,
-        );
-        const encodedText = encodeURIComponent(slicedText);
+    const lastSpace = text.lastIndexOf(' ', 200);
+    const slicedText = text.slice(0, text.length > 200 && lastSpace !== -1 ? lastSpace : 200);
+    const encodedText = encodeURIComponent(slicedText);
 
-        const textLength = slicedText.length;
-        const speed = isSlow ? 0.1 : 1;
+    const textLength = slicedText.length;
+    const speed = isSlow ? 0.1 : 1;
 
-        const data = await $fetch(
-            `https://translate.google.com/translate_tts?tl=${parsedLang}&q=${encodedText}&textlen=${textLength}&speed=${speed}&client=tw-ob`,
-            {
-                headers: {
-                    "User-Agent": new UserAgent().toString(),
-                },
-                responseType: "arrayBuffer",
-            },
-        );
+    const data = await $fetch(
+      `https://translate.google.com/translate_tts?tl=${parsedLang}&q=${encodedText}&textlen=${textLength}&speed=${speed}&client=tw-ob`,
+      {
+        headers: {
+          'User-Agent': new UserAgent().toString(),
+        },
+        responseType: 'arrayBuffer',
+      }
+    );
 
-        return data ? Array.from(new Uint8Array(data)) : null;
-    } catch (err) {
-        if ((err as FetchError).statusCode === 400) {
-            return null;
-        } else {
-            throw err;
-        }
+    return data ? Array.from(new Uint8Array(data)) : null;
+  } catch (err) {
+    if ((err as FetchError).statusCode === 400) {
+      return null;
+    } else {
+      throw err;
     }
+  }
 };

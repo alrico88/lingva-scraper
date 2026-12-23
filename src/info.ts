@@ -1,9 +1,9 @@
-import { mapGoogleCode, type LangCode } from "./utils/language";
-import * as parse from "./utils/parse";
-import type { Boilerplate, Data } from "./utils/types";
-import type { TranslationInfo } from "./utils/interfaces";
-import { $fetch } from "ofetch";
-import UserAgent from "user-agents";
+import { mapGoogleCode, type LangCode } from './utils/language';
+import * as parse from './utils/parse';
+import type { Boilerplate, Data } from './utils/types';
+import type { TranslationInfo } from './utils/interfaces';
+import { $fetch } from 'ofetch';
+import UserAgent from 'user-agents';
 
 /**
  * Retrieves the full translation information given a pair of languages and a query
@@ -13,49 +13,44 @@ import UserAgent from "user-agents";
  * @returns An element with all the information, as defined in {@link TranslationInfo}
  */
 export const getTranslationInfo = async (
-    source: LangCode<"source">,
-    target: LangCode<"target">,
-    query: string,
+  source: LangCode<'source'>,
+  target: LangCode<'target'>,
+  query: string
 ): Promise<TranslationInfo | null> => {
-    const parsedSource = mapGoogleCode(source);
-    const parsedTarget = mapGoogleCode(target);
+  const parsedSource = mapGoogleCode(source);
+  const parsedTarget = mapGoogleCode(target);
 
-    const reqData = JSON.stringify([
-        [query, parsedSource, parsedTarget, true],
-        [null],
-    ]);
-    const reqBoilerplate = JSON.stringify([
-        [["MkEWBc", reqData, null, "generic"]],
-    ]);
-    const body = "f.req=" + encodeURIComponent(reqBoilerplate);
+  const reqData = JSON.stringify([[query, parsedSource, parsedTarget, true], [null]]);
+  const reqBoilerplate = JSON.stringify([[['MkEWBc', reqData, null, 'generic']]]);
+  const body = 'f.req=' + encodeURIComponent(reqBoilerplate);
 
-    const data = await $fetch(
-        "https://translate.google.com/_/TranslateWebserverUi/data/batchexecute?rpcids=MkEWBc&rt=c",
-        {
-            method: "POST",
-            body,
-            headers: {
-                "User-Agent": new UserAgent().toString(),
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-        },
-    );
+  const data = await $fetch(
+    'https://translate.google.com/_/TranslateWebserverUi/data/batchexecute?rpcids=MkEWBc&rt=c',
+    {
+      method: 'POST',
+      body,
+      headers: {
+        'User-Agent': new UserAgent().toString(),
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+    }
+  );
 
-    const resBoilerplate: Boilerplate = JSON.parse(data?.split("\n")?.[3]);
-    const resData: Data = JSON.parse(resBoilerplate?.[0]?.[2]);
+  const resBoilerplate: Boilerplate = JSON.parse(data?.split('\n')?.[3]);
+  const resData: Data = JSON.parse(resBoilerplate?.[0]?.[2]);
 
-    if (!resData) return null;
+  if (!resData) return null;
 
-    return parse.undefinedFields({
-        detectedSource: source === "auto" ? parse.detected(resData) : undefined,
-        typo: parse.typo(resData),
-        pronunciation: {
-            query: parse.pronunciation.query(resData),
-            translation: parse.pronunciation.translation(resData),
-        },
-        definitions: parse.list.definitions(resData),
-        examples: parse.list.examples(resData),
-        similar: parse.list.similar(resData),
-        extraTranslations: parse.list.translations(resData),
-    });
+  return parse.undefinedFields({
+    detectedSource: source === 'auto' ? parse.detected(resData) : undefined,
+    typo: parse.typo(resData),
+    pronunciation: {
+      query: parse.pronunciation.query(resData),
+      translation: parse.pronunciation.translation(resData),
+    },
+    definitions: parse.list.definitions(resData),
+    examples: parse.list.examples(resData),
+    similar: parse.list.similar(resData),
+    extraTranslations: parse.list.translations(resData),
+  });
 };

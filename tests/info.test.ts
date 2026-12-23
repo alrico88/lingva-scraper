@@ -1,34 +1,30 @@
-import { it, expect } from "vitest";
-import { getTranslationInfo, type LangCode } from "../src";
-// @ts-ignore
-import {
-    expectFromEntries,
-    expectFromWrong,
-    expectTruthyValues,
-    sampleText,
-} from "./testUtils";
+import { it, expect } from 'vitest';
+import { getTranslationInfo, type LangCode } from '../src';
+import { expectFromEntries, expectTruthyValues, sampleText } from './testUtils';
 
-type Entry = [LangCode<"source">, LangCode<"target">, string];
+type Entry = [LangCode<'source'>, LangCode<'target'>, string];
 
 const entries: Entry[] = [
-    ["es", "en", "hola"],
-    ["es", "en", "convención"],
-    ["auto", "en", "prueba"],
-    ["auto", "es", "win"],
-    ["en", "es", "poato"],
-    ["zh", "en", "早安"],
-    ["ca", "es", sampleText.large],
+  ['es', 'en', 'hola'],
+  ['es', 'en', 'convención'],
+  ['auto', 'en', 'prueba'],
+  ['auto', 'es', 'win'],
+  ['en', 'es', 'poato'],
+  ['zh', 'en', '早安'],
+  ['ca', 'es', sampleText.large],
 ];
 
-it("returns translation info correctly", () =>
-    expectFromEntries(entries, getTranslationInfo, (info) => {
-        expect(info).not.toBeNull();
-        info && expectTruthyValues(info);
-    }));
+it.runIf(process.env.LIVE_TESTS)('returns translation info correctly', () =>
+  expectFromEntries(entries, getTranslationInfo, (info) => {
+    expect(info).not.toBeNull();
+    if (info) expectTruthyValues(info);
+  })
+);
 
-it("returns null on wrong params", () => expectFromWrong(getTranslationInfo));
+it.runIf(process.env.LIVE_TESTS)('returns null on empty text', () =>
+  expect(getTranslationInfo('en', 'es', '')).resolves.toBeNull()
+);
 
-it("returns null on huge text", () =>
-    getTranslationInfo("ca", "es", sampleText.huge).then((info) =>
-        expect(info).toBeNull(),
-    ));
+it.runIf(process.env.LIVE_TESTS)('returns null on huge text', () =>
+  getTranslationInfo('ca', 'es', sampleText.huge).then((info) => expect(info).toBeNull())
+);

@@ -1,0 +1,652 @@
+declare const languages: {
+  auto: string;
+  af: string;
+  sq: string;
+  am: string;
+  ar: string;
+  hy: string;
+  as: string;
+  ay: string;
+  az: string;
+  bm: string;
+  eu: string;
+  be: string;
+  bn: string;
+  bho: string;
+  bs: string;
+  bg: string;
+  ca: string;
+  ceb: string;
+  ny: string;
+  zh: string;
+  zh_HANT: string;
+  co: string;
+  hr: string;
+  cs: string;
+  da: string;
+  dv: string;
+  doi: string;
+  nl: string;
+  en: string;
+  eo: string;
+  et: string;
+  ee: string;
+  tl: string;
+  fi: string;
+  fr: string;
+  fy: string;
+  gl: string;
+  ka: string;
+  de: string;
+  el: string;
+  gn: string;
+  gu: string;
+  ht: string;
+  ha: string;
+  haw: string;
+  iw: string;
+  hi: string;
+  hmn: string;
+  hu: string;
+  is: string;
+  ig: string;
+  ilo: string;
+  id: string;
+  ga: string;
+  it: string;
+  ja: string;
+  jw: string;
+  kn: string;
+  kk: string;
+  km: string;
+  rw: string;
+  gom: string;
+  ko: string;
+  kri: string;
+  ku: string;
+  ckb: string;
+  ky: string;
+  lo: string;
+  la: string;
+  lv: string;
+  ln: string;
+  lt: string;
+  lg: string;
+  lb: string;
+  mk: string;
+  mai: string;
+  mg: string;
+  ms: string;
+  ml: string;
+  mt: string;
+  mi: string;
+  mr: string;
+  'mni-Mtei': string;
+  lus: string;
+  mn: string;
+  my: string;
+  ne: string;
+  no: string;
+  or: string;
+  om: string;
+  ps: string;
+  fa: string;
+  pl: string;
+  pt: string;
+  pa: string;
+  qu: string;
+  ro: string;
+  ru: string;
+  sm: string;
+  sa: string;
+  gd: string;
+  nso: string;
+  sr: string;
+  st: string;
+  sn: string;
+  sd: string;
+  si: string;
+  sk: string;
+  sl: string;
+  so: string;
+  es: string;
+  su: string;
+  sw: string;
+  sv: string;
+  tg: string;
+  ta: string;
+  tt: string;
+  te: string;
+  th: string;
+  ti: string;
+  ts: string;
+  tr: string;
+  tk: string;
+  ak: string;
+  uk: string;
+  ur: string;
+  ug: string;
+  uz: string;
+  vi: string;
+  cy: string;
+  xh: string;
+  yi: string;
+  yo: string;
+  zu: string;
+};
+declare const exceptions: {
+  source: {
+    zh_HANT: string;
+  };
+  target: {
+    auto: string;
+  };
+};
+declare const mappings: {
+  request: {
+    zh: string;
+    zh_HANT: string;
+  };
+  response: {
+    'zh-CN': string;
+    'zh-TW': string;
+  };
+};
+export declare const LanguageType: {
+  readonly SOURCE: 'source';
+  readonly TARGET: 'target';
+};
+type LangType = (typeof LanguageType)[keyof typeof LanguageType];
+export type LangCode<T extends LangType | void = void> = T extends LangType ? Exclude<keyof typeof languages, keyof (typeof exceptions)[T]> : keyof typeof languages;
+export type LangCodeGoogle<T extends LangCode | LangType = LangCode> = T extends LangType ? Exclude<LangCode<T>, keyof (typeof mappings)['request']> | keyof (typeof mappings)['response'] : Exclude<T, keyof (typeof mappings)['request']> | keyof (typeof mappings)['response'];
+/**
+ * Checks if the given code is a valid language code and infers its type correctly
+ * @param code - The hypothetical code to check
+ * @param [langType] - The type of language to check on
+ * @returns A boolean showing whether the code is valid or not
+ */
+export declare const isValidCode: <T extends LangType>(code: string | null | undefined, langType?: T) => code is LangCode<T>;
+/**
+ * Changes invalid languages for a certain language type with the proper replacement
+ * @param langType - The type of language to check on
+ * @param langCode - A *Lingva* language code
+ * @returns A proper *Lingva* code for that language type
+ */
+export declare const replaceExceptedCode: <T extends LangType>(langType: T, langCode: LangCode) => LangCode<T>;
+/**
+ * Maps a *Lingva* language code to a *Google* one
+ * @param langCode - A *Lingva* language code
+ * @returns The proper *Google* code for that language
+ */
+export declare const mapGoogleCode: <T extends LangCode>(langCode: T) => LangCodeGoogle<T>;
+/**
+ * Maps a *Google* language code to a *Lingva* one
+ * @param langCode - A *Google* language code
+ * @returns The proper *Lingva* code for that language
+ */
+export declare const mapLingvaCode: <T extends LangType>(langCode: LangCodeGoogle<T>) => LangCode<T>;
+export declare const languageList: {
+  all: {
+    auto: string;
+    af: string;
+    sq: string;
+    am: string;
+    ar: string;
+    hy: string;
+    as: string;
+    ay: string;
+    az: string;
+    bm: string;
+    eu: string;
+    be: string;
+    bn: string;
+    bho: string;
+    bs: string;
+    bg: string;
+    ca: string;
+    ceb: string;
+    ny: string;
+    zh: string;
+    zh_HANT: string;
+    co: string;
+    hr: string;
+    cs: string;
+    da: string;
+    dv: string;
+    doi: string;
+    nl: string;
+    en: string;
+    eo: string;
+    et: string;
+    ee: string;
+    tl: string;
+    fi: string;
+    fr: string;
+    fy: string;
+    gl: string;
+    ka: string;
+    de: string;
+    el: string;
+    gn: string;
+    gu: string;
+    ht: string;
+    ha: string;
+    haw: string;
+    iw: string;
+    hi: string;
+    hmn: string;
+    hu: string;
+    is: string;
+    ig: string;
+    ilo: string;
+    id: string;
+    ga: string;
+    it: string;
+    ja: string;
+    jw: string;
+    kn: string;
+    kk: string;
+    km: string;
+    rw: string;
+    gom: string;
+    ko: string;
+    kri: string;
+    ku: string;
+    ckb: string;
+    ky: string;
+    lo: string;
+    la: string;
+    lv: string;
+    ln: string;
+    lt: string;
+    lg: string;
+    lb: string;
+    mk: string;
+    mai: string;
+    mg: string;
+    ms: string;
+    ml: string;
+    mt: string;
+    mi: string;
+    mr: string;
+    'mni-Mtei': string;
+    lus: string;
+    mn: string;
+    my: string;
+    ne: string;
+    no: string;
+    or: string;
+    om: string;
+    ps: string;
+    fa: string;
+    pl: string;
+    pt: string;
+    pa: string;
+    qu: string;
+    ro: string;
+    ru: string;
+    sm: string;
+    sa: string;
+    gd: string;
+    nso: string;
+    sr: string;
+    st: string;
+    sn: string;
+    sd: string;
+    si: string;
+    sk: string;
+    sl: string;
+    so: string;
+    es: string;
+    su: string;
+    sw: string;
+    sv: string;
+    tg: string;
+    ta: string;
+    tt: string;
+    te: string;
+    th: string;
+    ti: string;
+    ts: string;
+    tr: string;
+    tk: string;
+    ak: string;
+    uk: string;
+    ur: string;
+    ug: string;
+    uz: string;
+    vi: string;
+    cy: string;
+    xh: string;
+    yi: string;
+    yo: string;
+    zu: string;
+  };
+  source: {
+    auto: string;
+    af: string;
+    sq: string;
+    am: string;
+    ar: string;
+    hy: string;
+    as: string;
+    ay: string;
+    az: string;
+    bm: string;
+    eu: string;
+    be: string;
+    bn: string;
+    bho: string;
+    bs: string;
+    bg: string;
+    ca: string;
+    ceb: string;
+    ny: string;
+    zh: string;
+    zh_HANT: string;
+    co: string;
+    hr: string;
+    cs: string;
+    da: string;
+    dv: string;
+    doi: string;
+    nl: string;
+    en: string;
+    eo: string;
+    et: string;
+    ee: string;
+    tl: string;
+    fi: string;
+    fr: string;
+    fy: string;
+    gl: string;
+    ka: string;
+    de: string;
+    el: string;
+    gn: string;
+    gu: string;
+    ht: string;
+    ha: string;
+    haw: string;
+    iw: string;
+    hi: string;
+    hmn: string;
+    hu: string;
+    is: string;
+    ig: string;
+    ilo: string;
+    id: string;
+    ga: string;
+    it: string;
+    ja: string;
+    jw: string;
+    kn: string;
+    kk: string;
+    km: string;
+    rw: string;
+    gom: string;
+    ko: string;
+    kri: string;
+    ku: string;
+    ckb: string;
+    ky: string;
+    lo: string;
+    la: string;
+    lv: string;
+    ln: string;
+    lt: string;
+    lg: string;
+    lb: string;
+    mk: string;
+    mai: string;
+    mg: string;
+    ms: string;
+    ml: string;
+    mt: string;
+    mi: string;
+    mr: string;
+    'mni-Mtei': string;
+    lus: string;
+    mn: string;
+    my: string;
+    ne: string;
+    no: string;
+    or: string;
+    om: string;
+    ps: string;
+    fa: string;
+    pl: string;
+    pt: string;
+    pa: string;
+    qu: string;
+    ro: string;
+    ru: string;
+    sm: string;
+    sa: string;
+    gd: string;
+    nso: string;
+    sr: string;
+    st: string;
+    sn: string;
+    sd: string;
+    si: string;
+    sk: string;
+    sl: string;
+    so: string;
+    es: string;
+    su: string;
+    sw: string;
+    sv: string;
+    tg: string;
+    ta: string;
+    tt: string;
+    te: string;
+    th: string;
+    ti: string;
+    ts: string;
+    tr: string;
+    tk: string;
+    ak: string;
+    uk: string;
+    ur: string;
+    ug: string;
+    uz: string;
+    vi: string;
+    cy: string;
+    xh: string;
+    yi: string;
+    yo: string;
+    zu: string;
+  };
+  target: {
+    auto: string;
+    af: string;
+    sq: string;
+    am: string;
+    ar: string;
+    hy: string;
+    as: string;
+    ay: string;
+    az: string;
+    bm: string;
+    eu: string;
+    be: string;
+    bn: string;
+    bho: string;
+    bs: string;
+    bg: string;
+    ca: string;
+    ceb: string;
+    ny: string;
+    zh: string;
+    zh_HANT: string;
+    co: string;
+    hr: string;
+    cs: string;
+    da: string;
+    dv: string;
+    doi: string;
+    nl: string;
+    en: string;
+    eo: string;
+    et: string;
+    ee: string;
+    tl: string;
+    fi: string;
+    fr: string;
+    fy: string;
+    gl: string;
+    ka: string;
+    de: string;
+    el: string;
+    gn: string;
+    gu: string;
+    ht: string;
+    ha: string;
+    haw: string;
+    iw: string;
+    hi: string;
+    hmn: string;
+    hu: string;
+    is: string;
+    ig: string;
+    ilo: string;
+    id: string;
+    ga: string;
+    it: string;
+    ja: string;
+    jw: string;
+    kn: string;
+    kk: string;
+    km: string;
+    rw: string;
+    gom: string;
+    ko: string;
+    kri: string;
+    ku: string;
+    ckb: string;
+    ky: string;
+    lo: string;
+    la: string;
+    lv: string;
+    ln: string;
+    lt: string;
+    lg: string;
+    lb: string;
+    mk: string;
+    mai: string;
+    mg: string;
+    ms: string;
+    ml: string;
+    mt: string;
+    mi: string;
+    mr: string;
+    'mni-Mtei': string;
+    lus: string;
+    mn: string;
+    my: string;
+    ne: string;
+    no: string;
+    or: string;
+    om: string;
+    ps: string;
+    fa: string;
+    pl: string;
+    pt: string;
+    pa: string;
+    qu: string;
+    ro: string;
+    ru: string;
+    sm: string;
+    sa: string;
+    gd: string;
+    nso: string;
+    sr: string;
+    st: string;
+    sn: string;
+    sd: string;
+    si: string;
+    sk: string;
+    sl: string;
+    so: string;
+    es: string;
+    su: string;
+    sw: string;
+    sv: string;
+    tg: string;
+    ta: string;
+    tt: string;
+    te: string;
+    th: string;
+    ti: string;
+    ts: string;
+    tr: string;
+    tk: string;
+    ak: string;
+    uk: string;
+    ur: string;
+    ug: string;
+    uz: string;
+    vi: string;
+    cy: string;
+    xh: string;
+    yi: string;
+    yo: string;
+    zu: string;
+  };
+};
+interface DefinitionsGroup {
+  type: string;
+  list: {
+    definition: string;
+    example: string;
+    field?: string;
+    synonyms: string[];
+  }[];
+}
+interface ExtraTranslationsGroup {
+  type: string;
+  list: {
+    word: string;
+    article?: string;
+    frequency: number;
+    meanings: string[];
+  }[];
+}
+export interface TranslationInfo {
+  detectedSource?: LangCode<'source'>;
+  typo?: string;
+  pronunciation: {
+    query?: string;
+    translation?: string;
+  };
+  definitions: DefinitionsGroup[];
+  examples: string[];
+  similar: string[];
+  extraTranslations: ExtraTranslationsGroup[];
+}
+/**
+ * Retrieves the full translation information given a pair of languages and a query
+ * @param source - The code of the language to translate from
+ * @param target - The code of the language to translate to
+ * @param query - The text to be translated
+ * @returns An element with all the information, as defined in {@link TranslationInfo}
+ */
+export declare const getTranslationInfo: (source: LangCode<'source'>, target: LangCode<'target'>, query: string) => Promise<TranslationInfo | null>;
+/**
+ * Retrieves the translation given a pair of languages and a query
+ * @param source - The code of the language to translate from
+ * @param target - The code of the language to translate to
+ * @param query - The text to be translated
+ * @returns A single {@link string} with the translated text
+ */
+export declare const getTranslationText: (source: LangCode, target: LangCode<'target'>, query: string) => Promise<string | null>;
+/**
+ * Retrieves an audio buffer of the given text in the given language
+ * @param lang - The code of the language to be used as the TTS voice
+ * @param text - The text to be converted into speech
+ * @param [isSlow=false] - Whether the audio should be slowed down or not
+ * @returns An array of numbers that represents a {@link Uint8Array} of the audio buffer
+ */
+export declare const getAudio: (lang: LangCode<'target'>, text: string, isSlow?: boolean) => Promise<number[] | null>;
+export {};
